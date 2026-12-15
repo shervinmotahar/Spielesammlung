@@ -7,12 +7,12 @@
 <script>
   // GitHub Pages unterscheidet Groß-/Kleinschreibung: falsch geschriebene Adressen auf die richtige umleiten
   (function () {
-    var names = ['Schach', 'BlackJack', 'Dame', 'Go', 'Poker', 'Backgammon'];
+    var names = ['Schach', 'BlackJack', 'Dame', 'Go', 'Poker', 'Backgammon', 'Muehle', 'Reversi', 'Skat'];
     var parts = location.pathname.split('/');            // ['', 'Spielesammlung', 'spiel', ...]
     var changed = false;
     if (parts[1] && parts[1].toLowerCase() === 'spielesammlung' && parts[1] !== 'Spielesammlung') { parts[1] = 'Spielesammlung'; changed = true; }
     if (parts[2]) {
-      var lower = parts[2].toLowerCase().replace(/[^a-z]/g, '');
+      var lower = decodeURIComponent(parts[2]).toLowerCase().replace(/ü/g, 'ue').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/[^a-z]/g, '');
       for (var i = 0; i < names.length; i++)
         if (names[i].toLowerCase() === lower && parts[2] !== names[i]) { parts[2] = names[i]; changed = true; }
     }
